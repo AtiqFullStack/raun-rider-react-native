@@ -91,7 +91,7 @@ const ProfileScreen = () => {
       formData.append('type', 'DP');
       formData.append('selfiePhoto', {
         uri: imagePath,
-        type: 'image/jpeg',
+        type: 'image/jpeg', 
         name: 'selfiePhoto.jpg',
       } as any);
       const res = await api.putFormData('/user/auth/update-vehicle', formData);
@@ -187,7 +187,6 @@ const ProfileScreen = () => {
     ? imgaeUrlConverter(profile.subCategoryId.image)
     : null;
   const isApproved = profile?.status === 'APPROVED';
-
 
   const gotoOnline = async () => {
 

@@ -90,7 +90,7 @@ export const authService = {
   },
   // ✅ RESET PASSWORD
   resetPassword: async (email: string, otp: number, newPassword: string) => {
-    const response = await api.post('/user/auth/driverResetPassword', {
+    const response = await api.post('/user/auth/resetPassword', {
       email,
       otp,
       newPassword,

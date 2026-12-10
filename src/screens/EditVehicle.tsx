@@ -187,12 +187,13 @@ const EditVehicleScreen = () => {
 
   // Pre-populate selectedServices from profile once appServices are loaded
   useEffect(() => {
-    if (!profile?.services || appServices.length === 0) return;
-    const profileServiceIds: string[] = profile.services.map((s: any) =>
-      typeof s === 'string' ? s : s._id
-    );
+    const profileServices = profile?.selectedServices ?? profile?.services;
+    if (!Array.isArray(profileServices) || appServices.length === 0) return;
+    const profileServiceIds: string[] = profileServices
+      .map((s: any) => typeof s === 'string' ? s : s?._id)
+      .filter((id: any): id is string => typeof id === 'string');
     const matched = appServices.filter(s => profileServiceIds.includes(s._id));
-    if (matched.length > 0) setSelectedServices(matched);
+    setSelectedServices(matched);
   }, [profile, appServices]);
 
   useEffect(() => {

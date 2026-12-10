@@ -452,7 +452,7 @@ console.log(nextStatus)
       if (updatedOrder) {
         setOrderDetails((prev: any) => normalizeTaxiOrder({ ...(prev || {}), ...updatedOrder }));
       }
-      if (isTaxiRide) {
+      if (isFoodOrder) {
         if (finalStatus === 'delivered') {
           stopDriverLocationTracking();
           await Storage.removeItem('tripId');
@@ -486,7 +486,7 @@ console.log(nextStatus)
           totalDuration: routeDuration,
           walletDeductAmount: res.data?.data?.walletDeductAmount ?? 0,
         };
-        if (user?.driverType !== 'COMPANY') {
+        if (user?.driverType) {
           setTripData({ walletDeductAmount: res.data?.data?.walletDeductAmount ?? 0 });
           setCompleteModalVisible(true);
         } else {
