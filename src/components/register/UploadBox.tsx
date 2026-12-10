@@ -1,5 +1,6 @@
+import Text from '../../i18n/TranslatedText';
 import React from 'react';
-import { TouchableOpacity, Image, View, Text, ActivityIndicator, StyleSheet } from 'react-native';
+import { TouchableOpacity, Image, View, ActivityIndicator, StyleSheet } from 'react-native';
 import ImageUpload from '../../assets/svg/uploadImage.svg';
 import { colors, Colors } from '../../constants/Colors';
 import { fontScale } from '../../utils/scaling';

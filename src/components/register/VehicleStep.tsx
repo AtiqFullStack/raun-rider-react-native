@@ -1,7 +1,14 @@
+import TranslatedTextInput from '../../i18n/TranslatedTextInput';
+import Text from '../../i18n/TranslatedText';
 import React, { useRef } from 'react';
 import {
-  View, Text, TextInput, TouchableOpacity, StyleSheet,
-  FlatList, ActivityIndicator, Image,
+  View,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  FlatList,
+  ActivityIndicator,
+  Image,
 } from 'react-native';
 import { Colors } from '../../constants/Colors';
 import { strings } from '../../constants/strings';
@@ -16,13 +23,23 @@ import BottomSheet from '../common/BottomSheet';
 import { AppService } from '../../context/AppServicesContext';
 
 type VehicleCategory = {
-  _id: string; name: string; icon: string; isActive: boolean;
+  _id: string;
+  name: string;
+  icon: string;
+  isActive: boolean;
   serviceId?: { _id: string; name: string; title: string } | null;
 };
 type VehicleSubcategory = {
-  _id: string; categoryId: string; name: string;
-  height: number; length: number; width: number;
-  minWeight: number; maxWeight: number; image: string; isActive: boolean;
+  _id: string;
+  categoryId: string;
+  name: string;
+  height: number;
+  length: number;
+  width: number;
+  minWeight: number;
+  maxWeight: number;
+  image: string;
+  isActive: boolean;
 };
 
 interface VehicleStepProps {
@@ -49,24 +66,43 @@ interface VehicleStepProps {
   setShowTrailerModal: (v: boolean) => void;
 }
 
-const VEHICLE_TRAILERS = ['No Trailer', 'Flatbed', 'Tipper', 'Container Truck', 'Car carrier', 'Tanker'];
+const VEHICLE_TRAILERS = [
+  'No Trailer',
+  'Flatbed',
+  'Tipper',
+  'Container Truck',
+  'Car carrier',
+  'Tanker',
+];
 
 const VehicleStep: React.FC<VehicleStepProps> = ({
-  formData, uploadingFields,
-  vehicleCategories, subcategories,
-  selectedCategory, selectedSubcategory,
-  loadingCategories, loadingSubcategories,
-  categoryError, subcategoryError,
+  formData,
+  uploadingFields,
+  vehicleCategories,
+  subcategories,
+  selectedCategory,
+  selectedSubcategory,
+  loadingCategories,
+  loadingSubcategories,
+  categoryError,
+  subcategoryError,
   showTrailerModal,
-  appServices, loadingServices, selectedServices, needsSubcategory,
-  onFieldChange, onSelectCategory, onSelectSubcategory, onSelectServices,
-  onOpenImagePicker, setShowTrailerModal,
+  appServices,
+  loadingServices,
+  selectedServices,
+  needsSubcategory,
+  onFieldChange,
+  onSelectCategory,
+  onSelectSubcategory,
+  onSelectServices,
+  onOpenImagePicker,
+  setShowTrailerModal,
 }) => {
   const [showServicesSheet, setShowServicesSheet] = React.useState(false);
   const [showCategorySheet, setShowCategorySheet] = React.useState(false);
   const [showSubcategorySheet, setShowSubcategorySheet] = React.useState(false);
   const [showVehicleTypeModal, setShowVehicleTypeModal] = React.useState(false);
-console.log(vehicleCategories)
+  console.log(vehicleCategories);
   return (
     <View style={styles.inputbox}>
       <Text style={styles.sectionTitle}>{strings.vehicleInformation}</Text>
@@ -74,19 +110,37 @@ console.log(vehicleCategories)
       <View style={styles.rowContainer}>
         <View style={styles.halfInputContainer}>
           <Text style={styles.label}>{strings.make}</Text>
-          <TextInput style={styles.input} value={formData.vehicleMake} onChangeText={v => onFieldChange('vehicleMake', v)} />
+          <TranslatedTextInput
+            style={styles.input}
+            value={formData.vehicleMake}
+            onChangeText={v => onFieldChange('vehicleMake', v)}
+          />
         </View>
         <View style={styles.halfInputContainer}>
           <Text style={styles.label}>{strings.modalYear}</Text>
-          <TextInput style={styles.input} value={formData.vehicleYear} onChangeText={v => onFieldChange('vehicleYear', v)} keyboardType="numeric" />
+          <TranslatedTextInput
+            style={styles.input}
+            value={formData.vehicleYear}
+            onChangeText={v => onFieldChange('vehicleYear', v)}
+            keyboardType="numeric"
+          />
         </View>
       </View>
 
       <View style={styles.rowContainer}>
         <View style={styles.halfInputContainer}>
           <Text style={styles.label}>{strings.vehicleTrailer}</Text>
-          <TouchableOpacity style={styles.inputWrapper} onPress={() => setShowTrailerModal(true)}>
-            <Text style={[styles.inputWithIcon, !formData.vehicleTrailer && styles.placeholder]} numberOfLines={1}>
+          <TouchableOpacity
+            style={styles.inputWrapper}
+            onPress={() => setShowTrailerModal(true)}
+          >
+            <Text
+              style={[
+                styles.inputWithIcon,
+                !formData.vehicleTrailer && styles.placeholder,
+              ]}
+              numberOfLines={1}
+            >
               {formData.vehicleTrailer || strings.selectTrailerType}
             </Text>
             <DropdownIcon width={12} height={12} />
@@ -94,42 +148,122 @@ console.log(vehicleCategories)
         </View>
         <View style={styles.halfInputContainer}>
           <Text style={styles.label}>{strings.vehicleColor}</Text>
-          <TextInput style={styles.input} value={formData.vehicleColor} onChangeText={v => onFieldChange('vehicleColor', v)} />
+          <TranslatedTextInput
+            style={styles.input}
+            value={formData.vehicleColor}
+            onChangeText={v => onFieldChange('vehicleColor', v)}
+          />
         </View>
       </View>
 
       <View style={styles.inputContainer}>
         <Text style={styles.label}>{strings.vehicleRegistrationNumber}</Text>
-        <TextInput style={styles.input} value={formData.registrationNumber} onChangeText={v => onFieldChange('registrationNumber', v)} />
+        <TranslatedTextInput
+          style={styles.input}
+          value={formData.registrationNumber}
+          onChangeText={v => onFieldChange('registrationNumber', v)}
+        />
       </View>
 
       {/* Vehicle Photos */}
-      <Text style={styles.boldLabel}>{strings.vehiclePhotos} (Front Required)</Text>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
-        <UploadBox file={formData.vehicleFront} showSizeText={false} label={strings.front} width="30%" height={92} uploading={uploadingFields['vehicleFront']} onPress={() => onOpenImagePicker('vehicleFront')} />
-        <UploadBox file={formData.vehicleSide} showSizeText={false} label={strings.side} width="30%" height={92} uploading={uploadingFields['vehicleSide']} onPress={() => onOpenImagePicker('vehicleSide')} />
-        <UploadBox file={formData.vehicleBack} showSizeText={false} label={strings.back} width="30%" height={92} uploading={uploadingFields['vehicleBack']} onPress={() => onOpenImagePicker('vehicleBack')} />
+      <Text style={styles.boldLabel}>
+        {strings.vehiclePhotos} (Front Required)
+      </Text>
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          marginTop: 10,
+        }}
+      >
+        <UploadBox
+          file={formData.vehicleFront}
+          showSizeText={false}
+          label={strings.front}
+          width="30%"
+          height={92}
+          uploading={uploadingFields['vehicleFront']}
+          onPress={() => onOpenImagePicker('vehicleFront')}
+        />
+        <UploadBox
+          file={formData.vehicleSide}
+          showSizeText={false}
+          label={strings.side}
+          width="30%"
+          height={92}
+          uploading={uploadingFields['vehicleSide']}
+          onPress={() => onOpenImagePicker('vehicleSide')}
+        />
+        <UploadBox
+          file={formData.vehicleBack}
+          showSizeText={false}
+          label={strings.back}
+          width="30%"
+          height={92}
+          uploading={uploadingFields['vehicleBack']}
+          onPress={() => onOpenImagePicker('vehicleBack')}
+        />
       </View>
 
       {/* Documents */}
-      <Text style={[styles.boldLabel, { marginTop: 20 }]}>{strings.documents}</Text>
+      <Text style={[styles.boldLabel, { marginTop: 20 }]}>
+        {strings.documents}
+      </Text>
       <Text style={styles.label}>{strings.vehicleRegistration}</Text>
-      <UploadBox file={formData.vehicleRegistration} label={strings.vehicleRegistration} width={"100%"} height={92} center uploading={uploadingFields['vehicleRegistration']} onPress={() => onOpenImagePicker('vehicleRegistration')}  showSizeText={false}/>
+      <UploadBox
+        file={formData.vehicleRegistration}
+        label={strings.vehicleRegistration}
+        width={'100%'}
+        height={92}
+        center
+        uploading={uploadingFields['vehicleRegistration']}
+        onPress={() => onOpenImagePicker('vehicleRegistration')}
+        showSizeText={false}
+      />
       <Text style={styles.label}>{strings.insurance} (Optional)</Text>
-      <UploadBox file={formData.insurance} label={`${strings.insurance} (Optional)`} width={"100%"}  height={92} center uploading={uploadingFields['insurance']} onPress={() => onOpenImagePicker('insurance')} showSizeText={false} />
+      <UploadBox
+        file={formData.insurance}
+        label={`${strings.insurance} (Optional)`}
+        width={'100%'}
+        height={92}
+        center
+        uploading={uploadingFields['insurance']}
+        onPress={() => onOpenImagePicker('insurance')}
+        showSizeText={false}
+      />
       <Text style={styles.label}>Driver's License</Text>
-      <UploadBox file={formData.drivingLicense} label="Upload Driving License" width={"100%"}  height={92} center uploading={uploadingFields['drivingLicense']} onPress={() => onOpenImagePicker('drivingLicense')}  showSizeText={false}/>
+      <UploadBox
+        file={formData.drivingLicense}
+        label="Upload Driving License"
+        width={'100%'}
+        height={92}
+        center
+        uploading={uploadingFields['drivingLicense']}
+        onPress={() => onOpenImagePicker('drivingLicense')}
+        showSizeText={false}
+      />
 
       {/* Trailer Modal */}
-      <BottomSheet visible={showTrailerModal} onClose={() => setShowTrailerModal(false)}>
+      <BottomSheet
+        visible={showTrailerModal}
+        onClose={() => setShowTrailerModal(false)}
+      >
         <Text style={styles.sheetTitle}>{strings.selectVehicleTrailer}</Text>
         <FlatList
           data={VEHICLE_TRAILERS}
           keyExtractor={item => item}
           renderItem={({ item }) => (
-            <TouchableOpacity style={styles.sheetItem} onPress={() => { onFieldChange('vehicleTrailer', item); setShowTrailerModal(false); }}>
+            <TouchableOpacity
+              style={styles.sheetItem}
+              onPress={() => {
+                onFieldChange('vehicleTrailer', item);
+                setShowTrailerModal(false);
+              }}
+            >
               <Text style={styles.sheetItemText}>{item}</Text>
-              {formData.vehicleTrailer === item && <CheckIcon width={16} height={16} />}
+              {formData.vehicleTrailer === item && (
+                <CheckIcon width={16} height={16} />
+              )}
             </TouchableOpacity>
           )}
         />
@@ -242,7 +376,11 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: '#E6E7EE',
   },
-  modalItemText: { fontSize: fontScale(16), fontFamily: 'Rubik', color: '#2A2A2A' },
+  modalItemText: {
+    fontSize: fontScale(16),
+    fontFamily: 'Rubik',
+    color: '#2A2A2A',
+  },
   modalClose: {
     marginTop: verticalScale(15),
     paddingVertical: verticalScale(10),
@@ -250,7 +388,12 @@ const styles = StyleSheet.create({
     borderRadius: scale(4),
     alignItems: 'center',
   },
-  modalCloseText: { fontSize: fontScale(16), fontFamily: 'Rubik', color: '#fff', fontWeight: '500' },
+  modalCloseText: {
+    fontSize: fontScale(16),
+    fontFamily: 'Rubik',
+    color: '#fff',
+    fontWeight: '500',
+  },
   dropdownOverlay: { flex: 1, backgroundColor: 'transparent' },
   dropdownContent: {
     backgroundColor: Colors.bg,
@@ -287,11 +430,18 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   checkbox: {
-    width: 22, height: 22, borderRadius: 6,
-    borderWidth: 1.5, borderColor: '#D1D5DB',
-    justifyContent: 'center', alignItems: 'center',
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    borderWidth: 1.5,
+    borderColor: '#D1D5DB',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  checkboxSelected: { backgroundColor: Colors.primary, borderColor: Colors.primary },
+  checkboxSelected: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
   categoryThumb: { width: 36, height: 36, borderRadius: 6 },
   serviceBadge: {
     fontSize: fontScale(11),
@@ -299,10 +449,18 @@ const styles = StyleSheet.create({
     color: Colors.primary,
     marginTop: 2,
   },
-  dimText: { fontSize: fontScale(11), color: '#777', fontFamily: 'Rubik-Regular', marginTop: 2 },
+  dimText: {
+    fontSize: fontScale(11),
+    color: '#777',
+    fontFamily: 'Rubik-Regular',
+    marginTop: 2,
+  },
   emptyText: {
-    fontSize: fontScale(14), fontFamily: 'Rubik-Regular',
-    color: '#9CA3AF', textAlign: 'center', paddingVertical: verticalScale(24),
+    fontSize: fontScale(14),
+    fontFamily: 'Rubik-Regular',
+    color: '#9CA3AF',
+    textAlign: 'center',
+    paddingVertical: verticalScale(24),
   },
 });
 

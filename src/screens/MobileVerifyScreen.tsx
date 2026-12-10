@@ -1,14 +1,15 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useState, useRef } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TextInput,
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Image,
-} from 'react-native';
+  Image} from 'react-native';
 
 import SafeWrapper from '../components/SafeWrapper';
 import CustomButton from '../components/CustomButton';
@@ -78,7 +79,7 @@ const MobileVerifyScreen: React.FC<MobileVerifyScreenProps> = ({ onVerifySuccess
 
           <View style={styles.otpContainer}>
             {otp.map((digit, index) => (
-              <TextInput
+              <TranslatedTextInput
                 key={index}
                 ref={(ref) => (inputRefs.current[index] = ref!)}
                 style={styles.otpBox}

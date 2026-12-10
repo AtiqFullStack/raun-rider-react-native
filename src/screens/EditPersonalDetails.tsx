@@ -1,3 +1,5 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
@@ -7,11 +9,10 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
-  Text,
+
   TextInput,
   TouchableOpacity,
-  View,
-} from 'react-native';
+  View} from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import SafeWrapper from '../components/SafeWrapper';
@@ -306,7 +307,7 @@ const EditPersonalDetailsScreen = () => {
       <View style={styles.modalOverlay}>
         <View style={styles.modalContent}>
           <Text style={styles.modalTitle}>Select Country</Text>
-          <TextInput
+          <TranslatedTextInput
             style={styles.searchInput}
             placeholder="Search country..."
             placeholderTextColor={Colors.secondary}
@@ -349,7 +350,7 @@ const EditPersonalDetailsScreen = () => {
       <View style={styles.modalOverlay}>
         <View style={styles.modalContent}>
           <Text style={styles.modalTitle}>Select State</Text>
-          <TextInput
+          <TranslatedTextInput
             style={styles.searchInput}
             placeholder="Search state..."
             placeholderTextColor={Colors.secondary}
@@ -415,7 +416,7 @@ const EditPersonalDetailsScreen = () => {
                 <Text style={styles.countryCodeText}>{form.countryCode}</Text>
                 <DropdownIcon width={12} height={12} />
               </TouchableOpacity>
-              <TextInput
+              <TranslatedTextInput
                 key={`phone-${form.countryCode}`}
                 style={styles.phoneInput}
                 value={phoneInputValue}
@@ -433,7 +434,7 @@ const EditPersonalDetailsScreen = () => {
 
           <View style={styles.formGroup}>
             <Text style={styles.label}>EMAIL</Text>
-            <TextInput
+            <TranslatedTextInput
               style={[
                 styles.input,
                 styles.disabledInput,
@@ -469,7 +470,7 @@ const EditPersonalDetailsScreen = () => {
           <View style={styles.row}>
             <View style={[styles.formGroup, styles.halfWidth]}>
               <Text style={styles.label}>CITY</Text>
-              <TextInput
+              <TranslatedTextInput
                 style={[styles.input, errors.city ? styles.inputError : null]}
                 value={form.city}
                 onChangeText={value => updateField('city', value)}

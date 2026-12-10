@@ -1,13 +1,13 @@
+import Text from '../i18n/TranslatedText';
 import React, { useEffect, useRef } from 'react';
 import {
   View,
-  Text,
+
   Modal,
   TouchableOpacity,
   StyleSheet,
   ActionSheetIOS,
-  Platform,
-} from 'react-native';
+  Platform} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { Colors } from '../constants/Colors';
 

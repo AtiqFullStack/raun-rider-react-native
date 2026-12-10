@@ -1,5 +1,6 @@
+import Text from '../i18n/TranslatedText';
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import SafeWrapper from '../components/SafeWrapper';
 
 const PaymentsScreen = () => {

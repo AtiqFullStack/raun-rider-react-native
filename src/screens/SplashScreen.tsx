@@ -1,3 +1,4 @@
+import Text from '../i18n/TranslatedText';
 import React, { useEffect } from 'react';
 import { View, Image, StyleSheet, Dimensions } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
@@ -6,7 +7,6 @@ import { getPixelSize } from '../utils/responsive';
 import GlobalStatusBar from '../components/GlobalStatusBar';
 import { scale, verticalScale } from '../utils/scaling';
 import { Colors } from '../constants/Colors';
-import { Text } from 'react-native';
 import { FONTS } from '../utils/fonts';
 import Divide from '../assets/svg/divide.svg';
 import { strings } from '../constants/strings';

@@ -1,5 +1,7 @@
+import TranslatedTextInput from '../../i18n/TranslatedTextInput';
+import Text from '../../i18n/TranslatedText';
 import React, { useState } from 'react';
-import { Modal, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Modal, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import CrossIcon from '../../assets/svg/cross.svg';
 import { Colors } from '../../constants/Colors';
 import { fontScale, scale } from '../../utils/scaling';
@@ -58,7 +60,7 @@ export default function CancelReasonModal({ visible, onClose, onConfirm }: Props
 
           {selected === 'Other' && (
             <>
-              <TextInput
+              <TranslatedTextInput
                 placeholder="Enter reason"
                 placeholderTextColor={Colors.placeholder}
                 value={custom}

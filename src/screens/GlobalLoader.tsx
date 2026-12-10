@@ -1,5 +1,6 @@
+import Text from '../i18n/TranslatedText';
 import React from 'react';
-import { View, Text, StyleSheet, ActivityIndicator, Modal } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Modal } from 'react-native';
 import { Colors } from '../constants/Colors';
 
 interface Props {

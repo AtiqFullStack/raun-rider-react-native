@@ -1,12 +1,11 @@
+import Text from '../i18n/TranslatedText';
 import React, { useEffect, useState } from 'react';
 import {
   View,
   StyleSheet,
   ActivityIndicator,
   FlatList,
-  TouchableOpacity,
-  Text,
-} from 'react-native';
+  TouchableOpacity} from 'react-native';
 import CommonHeader from '../components/common/Header';
 import { Colors } from '../constants/Colors';
 import RequestCard from '../components/RequestCard';

@@ -1,8 +1,7 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  View, Text, StyleSheet, FlatList, TouchableOpacity,
-  TextInput, RefreshControl, ActivityIndicator, ScrollView,
-} from 'react-native';
+import { View, StyleSheet, FlatList, TouchableOpacity, TextInput, RefreshControl, ActivityIndicator, ScrollView } from 'react-native';
 import { useDriverFoodOrderService } from '../services/driverFoodOrderService';
 import Header from '../components/common/Header';
 import SafeWrapper from '../components/SafeWrapper';
@@ -273,7 +272,7 @@ const HistoryScreen: React.FC = () => {
         {/* Search */}
         <View style={styles.searchRow}>
           <Text style={styles.searchIcon}>🔍</Text>
-          <TextInput
+          <TranslatedTextInput
             style={styles.searchInput}
             placeholder="Search by order # or address"
             placeholderTextColor={Colors.Textgray}

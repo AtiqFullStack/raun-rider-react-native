@@ -1,3 +1,4 @@
+import Text from '../i18n/TranslatedText';
 import { getOrderType, normalizeTaxiOrder, getTaxiTripStatus, TAXI_STATUS_ACTIONS } from '../utils/unifiedOrders';
 import { AppEvents, EVENTS } from '../utils/events';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -6,9 +7,7 @@ import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import CompassHeading from 'react-native-compass-heading';
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Alert, Animated, Linking, Modal, Platform,
-  StyleSheet, Text, TouchableOpacity, View,
-} from 'react-native';
+  Alert, Animated, Linking, Modal, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import MapView, { AnimatedRegion } from 'react-native-maps';
 import Toast from 'react-native-toast-message';
 import RideMap from '../components/ride/RideMap';

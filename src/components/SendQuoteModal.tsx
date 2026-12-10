@@ -1,14 +1,15 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useEffect, useState } from 'react';
 import {
   Modal,
   View,
-  Text,
+
   TouchableOpacity,
   StyleSheet,
   TextInput,
   ScrollView,
-  Platform,
-} from 'react-native';
+  Platform} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Colors } from '../constants/Colors';
 import { scale, fontScale, verticalScale } from '../utils/scaling';
@@ -133,7 +134,7 @@ console.log(orderDetails)
               <Text style={styles.sectionTitle}>YOUR FARE</Text>
               <View style={styles.inputContainer}>
                 <Text style={styles.currencySymbol}>BND</Text>
-                <TextInput
+                <TranslatedTextInput
                   style={styles.fareInput}
                   value={fare}
                   onChangeText={setFare}

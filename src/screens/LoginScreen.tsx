@@ -1,15 +1,16 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TextInput,
   TouchableOpacity,
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Image,
-} from 'react-native';
+  Image} from 'react-native';
 
 import SafeWrapper from '../components/SafeWrapper';
 import CustomButton from '../components/CustomButton';
@@ -223,7 +224,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({
                     <View style={styles.iconContainer}>
                       <Email width={18} height={14} />
                     </View>
-                    <TextInput
+                    <TranslatedTextInput
                       style={styles.inputWithIcon}
                       placeholder={strings.enterYourEmail}
                       placeholderTextColor={Colors.secondary}
@@ -254,7 +255,7 @@ const LoginScreen: React.FC<LoginScreenProps> = ({
                     <View style={styles.iconContainer}>
                       <Lock width={18} height={18} />
                     </View>
-                    <TextInput
+                    <TranslatedTextInput
                       style={styles.inputWithIcon}
                       placeholder={strings.enterYourPassword}
                       placeholderTextColor={Colors.secondary}

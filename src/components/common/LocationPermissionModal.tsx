@@ -1,5 +1,6 @@
+import Text from '../../i18n/TranslatedText';
 import React from 'react';
-import { Modal, View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { Modal, View, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import { Colors } from '../../constants/Colors';
 import { fontScale, scale, vw } from '../../utils/scaling';
 

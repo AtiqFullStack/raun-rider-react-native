@@ -1,13 +1,13 @@
+import Text from '../i18n/TranslatedText';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   View,
-  Text,
+
   FlatList,
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
-  RefreshControl,
-} from 'react-native';
+  RefreshControl} from 'react-native';
 import { useQuotes } from '../context/QuoteContext';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import type { StackNavigationProp } from '@react-navigation/stack';

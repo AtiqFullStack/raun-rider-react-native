@@ -1,5 +1,6 @@
+import Text from '../i18n/TranslatedText';
 // import React from 'react';
-// import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
+// import { TouchableOpacity, StyleSheet, ViewStyle, TextStyle } from 'react-native';
 // import { scale, verticalScale, moderateScale, fontScale } from '../utils/scaling';
 
 // interface CustomButtonProps {
@@ -63,11 +64,10 @@
 import React from 'react';
 import {
   TouchableOpacity,
-  Text,
+
   StyleSheet,
   ViewStyle,
-  TextStyle,
-} from 'react-native';
+  TextStyle} from 'react-native';
 import { scale, verticalScale, fontScale } from '../utils/scaling';
 import { Colors } from '../constants/Colors';
 

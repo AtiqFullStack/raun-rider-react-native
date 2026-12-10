@@ -1,11 +1,11 @@
+import Text from '../i18n/TranslatedText';
 import React from 'react';
 import {
   Modal,
   View,
-  Text,
+
   TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+  StyleSheet} from 'react-native';
 import { Colors } from '../constants/Colors';
 import { scale, fontScale } from '../utils/scaling';
 

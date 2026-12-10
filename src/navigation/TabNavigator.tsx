@@ -20,6 +20,8 @@ import AllOrders from '../screens/AllOrders';
 import TripCompletionScreen from '../screens/TripComplete';
 import RatingScreen from '../screens/RatingScreen';
 import Transactions from '../screens/Transactions';
+import { useLanguageStore } from '../i18n/languageStore';
+import { translate } from '../i18n/translations';
 
 
 
@@ -79,11 +81,14 @@ interface TabNavigatorProps {
 }
 
 const TabNavigator: React.FC<TabNavigatorProps> = ({ onLogout }) => {
+  const language = useLanguageStore(state => state.language);
+
   return (
     <Tab.Navigator
     // initialRouteName="History"
       screenOptions={({ route }) => ({
         headerShown: false,
+        tabBarLabel: translate(route.name, language),
         tabBarActiveTintColor: Colors.white,
         tabBarInactiveTintColor: Colors.gray,
 

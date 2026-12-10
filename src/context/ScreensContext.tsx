@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native'
+import Text from '../i18n/TranslatedText';
+import { StyleSheet, View } from 'react-native';
 import React, { createContext, useState } from 'react'
 import { ResetData, Screen } from '../types/screens.types';
 

@@ -1,8 +1,6 @@
+import Text from '../i18n/TranslatedText';
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  View, Text, StyleSheet, KeyboardAvoidingView, Platform,
-  ScrollView, Modal, ActivityIndicator, BackHandler, TouchableOpacity,
-} from 'react-native';
+import { View, StyleSheet, KeyboardAvoidingView, Platform, ScrollView, Modal, ActivityIndicator, BackHandler, TouchableOpacity } from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { pick as pickDocument, types as documentTypes, isErrorWithCode, errorCodes } from '@react-native-documents/picker';
 import { locationService, Country, State } from '../services/locationService';

@@ -1,15 +1,15 @@
+import Text from '../i18n/TranslatedText';
 import React, { useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TouchableOpacity,
   StatusBar,
   ScrollView,
   Image,
   ActivityIndicator,
-  Alert,
-} from 'react-native';
+  Alert} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CommonHeader from '../components/common/Header';
 import CameraIcon from '../assets/svg/cameras.svg'

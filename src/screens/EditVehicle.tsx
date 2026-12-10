@@ -1,7 +1,9 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TouchableOpacity,
   TextInput,
@@ -10,8 +12,7 @@ import {
   Modal,
   FlatList,
   ActivityIndicator,
-  Alert,
-} from 'react-native';
+  Alert} from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import { SvgUri } from 'react-native-svg';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -452,7 +453,7 @@ const clearImageError = (slot: ImageSlot) => {
             onLayout={e => { fieldYPositions.current.make = e.nativeEvent.layout.y; }}
           >
             <Text style={styles.label}>MAKE</Text>
-            <TextInput
+            <TranslatedTextInput
               style={[styles.input, errors.make ? styles.inputError : null]}
               value={make}
               onChangeText={v => {
@@ -471,7 +472,7 @@ const clearImageError = (slot: ImageSlot) => {
             onLayout={e => { fieldYPositions.current.model = e.nativeEvent.layout.y; }}
           >
             <Text style={styles.label}>MODEL</Text>
-            <TextInput
+            <TranslatedTextInput
               style={[styles.input, errors.model ? styles.inputError : null]}
               value={model}
               onChangeText={v => {
@@ -492,7 +493,7 @@ const clearImageError = (slot: ImageSlot) => {
           onLayout={e => { fieldYPositions.current.color = e.nativeEvent.layout.y; }}
         >
           <Text style={styles.label}>COLOR</Text>
-          <TextInput
+          <TranslatedTextInput
             style={[styles.input, errors.color ? styles.inputError : null]}
             value={color}
             onChangeText={v => {
@@ -617,7 +618,7 @@ const clearImageError = (slot: ImageSlot) => {
           onLayout={e => { fieldYPositions.current.registrationNumber = e.nativeEvent.layout.y; }}
         >
           <Text style={styles.label}>REGISTRATION NUMBER</Text>
-          <TextInput
+          <TranslatedTextInput
             style={[
               styles.input,
               errors.registrationNumber ? styles.inputError : null,

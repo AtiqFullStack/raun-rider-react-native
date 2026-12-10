@@ -1,4 +1,5 @@
-import { Modal, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
+import Text from '../i18n/TranslatedText';
+import { Modal, StyleSheet, View, TouchableOpacity } from 'react-native';
 import React, { useEffect, useState, useRef } from 'react';
 import { WebView } from 'react-native-webview';
 import paymentService from '../services/paymentService';

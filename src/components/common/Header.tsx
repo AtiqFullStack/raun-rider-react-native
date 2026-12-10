@@ -1,12 +1,12 @@
+import Text from '../../i18n/TranslatedText';
 import {
   Animated,
   Image,
 
   StyleSheet,
-  Text,
+
   TouchableOpacity,
-  View,
-} from 'react-native';
+  View} from 'react-native';
 import React, { useEffect, useRef } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import BackIcon from '../../assets/svg/chevron_big_left.svg';

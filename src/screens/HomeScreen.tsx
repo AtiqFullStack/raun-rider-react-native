@@ -1,13 +1,14 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import { getOrderType, normalizeTaxiOrder, getTaxiTripStatus } from '../utils/unifiedOrders';
 import {
   Modal,
   ScrollView,
   StyleSheet,
-  Text,
+
   TextInput,
   TouchableOpacity,
-  View,
-} from 'react-native';
+  View} from 'react-native';
 import React, { use, useCallback, useEffect, useRef, useState } from 'react';
 import { useQuotes } from '../context/QuoteContext';
 import Header from '../components/common/Header';
@@ -1015,7 +1016,7 @@ export default function HomeScreen() {
                   <Text style={styles.inputLabel}>Email</Text>
 
                   <View style={styles.amountInputContainer}>
-                    <TextInput
+                    <TranslatedTextInput
                       value={enteredEmail}
                       onChangeText={setEnteredEmail}
                       keyboardType="email-address"
@@ -1029,7 +1030,7 @@ export default function HomeScreen() {
                   <Text style={styles.inputLabel}>Phone</Text>
 
                   <View style={styles.amountInputContainer}>
-                    <TextInput
+                    <TranslatedTextInput
                       value={enteredPhone}
                       onChangeText={setEnteredPhone}
                       keyboardType="phone-pad"
@@ -1044,7 +1045,7 @@ export default function HomeScreen() {
                   <View style={styles.amountInputContainer}>
                     <Text style={styles.dollarSign}>$</Text>
 
-                    <TextInput
+                    <TranslatedTextInput
                       value={enteredAmount}
                       onChangeText={setEnteredAmount}
                       keyboardType="numeric"

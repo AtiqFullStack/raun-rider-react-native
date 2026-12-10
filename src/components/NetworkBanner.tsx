@@ -1,5 +1,6 @@
+import Text from '../i18n/TranslatedText';
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, View } from 'react-native';
+import { Animated, StyleSheet, View } from 'react-native';
 import { useNetworkStatus } from '../hooks/useNetworkStatus';
 import { fontScale, scale, verticalScale } from '../utils/scaling';
 

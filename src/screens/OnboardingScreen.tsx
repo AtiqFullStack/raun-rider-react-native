@@ -1,14 +1,14 @@
+import Text from '../i18n/TranslatedText';
 
 
 
 import React, { useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
-} from 'react-native';
+  ScrollView} from 'react-native';
 
 import SafeWrapper from '../components/SafeWrapper';
 import CustomButton from '../components/CustomButton';

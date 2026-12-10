@@ -1,14 +1,15 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TextInput,
   TouchableOpacity,
   ScrollView,
   KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+  Platform} from 'react-native';
 
 import SafeWrapper from '../components/SafeWrapper';
 import CustomButton from '../components/CustomButton';
@@ -185,7 +186,7 @@ const getCleanErrorMessage = (error: any, fallback = strings.somethingWentWrong)
               <Text style={styles.label}>{strings.newPassword}</Text>
               <View style={styles.inputWrapper}>
                 <Lock width={18} height={18} />
-                <TextInput
+                <TranslatedTextInput
                   style={styles.inputWithIcon}
                   placeholder={strings.enterNewPassword}
                   placeholderTextColor={Colors.secondary}
@@ -208,7 +209,7 @@ const getCleanErrorMessage = (error: any, fallback = strings.somethingWentWrong)
               <Text style={styles.label}>{strings.confirmPassword}</Text>
               <View style={styles.inputWrapper}>
                 <Lock width={18} height={18} />
-                <TextInput
+                <TranslatedTextInput
                   style={styles.inputWithIcon}
                   placeholder={strings.confirmPasswordPlaceholder}
                   placeholderTextColor={Colors.secondary}

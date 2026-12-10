@@ -1,15 +1,16 @@
+import TranslatedTextInput from '../../i18n/TranslatedTextInput';
+import Text from '../../i18n/TranslatedText';
 import React from 'react';
 import {
   View,
-  Text,
+
   TextInput,
   TouchableOpacity,
   StyleSheet,
   FlatList,
   ActivityIndicator,
   Modal,
-  Image,
-} from 'react-native';
+  Image} from 'react-native';
 import { Colors } from '../../constants/Colors';
 import { strings } from '../../constants/strings';
 import { scale, verticalScale, fontScale } from '../../utils/scaling';
@@ -119,7 +120,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
         <Text style={styles.label}>{strings.firstName}</Text>
         <View style={styles.inputWrapper}>
           <User width={18} height={18} />
-          <TextInput
+          <TranslatedTextInput
             style={styles.inputWithIcon}
             placeholder={strings.enterFirstName}
             placeholderTextColor={Colors.secondary}
@@ -134,7 +135,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
         <Text style={styles.label}>{strings.surName}</Text>
         <View style={styles.inputWrapper}>
           <User width={18} height={18} />
-          <TextInput
+          <TranslatedTextInput
             style={styles.inputWithIcon}
             placeholder={strings.enterSurName}
             placeholderTextColor={Colors.secondary}
@@ -149,7 +150,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
         <Text style={styles.label}>{strings.email}</Text>
         <View style={styles.inputWrapper}>
           <Email width={18} height={18} />
-          <TextInput
+          <TranslatedTextInput
             style={styles.inputWithIcon}
             placeholder={strings.enterYourEmail}
             placeholderTextColor={Colors.secondary}
@@ -170,7 +171,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
             <Text style={styles.countryCode}>{formData.countryCode}</Text>
             <DropdownIcon width={12} height={12} />
           </TouchableOpacity>
-          <TextInput
+          <TranslatedTextInput
             style={styles.phoneInput}
             placeholder={strings.enterPhoneNumber}
             placeholderTextColor={Colors.secondary}
@@ -243,7 +244,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
       }]}>
         <Text style={styles.boldLabel}>{strings.address}</Text>
         <Text style={styles.label}>{strings.streetAddress1}</Text>
-        <TextInput
+        <TranslatedTextInput
           style={styles.input}
           placeholder={strings.enterAddress}
           placeholderTextColor={Colors.secondary}
@@ -251,7 +252,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
           onChangeText={v => onFieldChange('address1', v)}
         />
         <Text style={styles.label}>{strings.streetAddress2}</Text>
-        <TextInput
+        <TranslatedTextInput
           style={styles.input}
           placeholder={strings.enterAddress}
           placeholderTextColor={Colors.secondary}
@@ -275,7 +276,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
       <View style={styles.rowContainer}>
         <View style={styles.halfInputContainer}>
           <Text style={styles.label}>City</Text>
-          <TextInput
+          <TranslatedTextInput
             style={styles.input}
             placeholder="Enter city"
             placeholderTextColor={Colors.secondary}
@@ -301,7 +302,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
       {/* Zip Code */}
       <View style={styles.inputContainer}>
         <Text style={styles.label}>Zip Code</Text>
-        <TextInput
+        <TranslatedTextInput
           style={styles.input}
           placeholder="Enter zip code"
           placeholderTextColor={Colors.secondary}
@@ -369,7 +370,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
         <Text style={styles.label}>{strings.password}</Text>
         <View style={styles.inputWrapper}>
           <Lock width={18} height={18} />
-          <TextInput
+          <TranslatedTextInput
             style={styles.passwordInput}
             placeholder={strings.enterYourPassword}
             placeholderTextColor={Colors.secondary}
@@ -389,7 +390,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
         <Text style={styles.label}>{strings.confirmPassword}</Text>
         <View style={styles.inputWrapper}>
           <Lock width={18} height={18} />
-          <TextInput
+          <TranslatedTextInput
             style={styles.passwordInput}
             placeholder={strings.confirmPasswordPlaceholder}
             placeholderTextColor={Colors.secondary}
@@ -434,7 +435,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>{strings.selectCountryTitle}</Text>
-            <TextInput
+            <TranslatedTextInput
               style={styles.searchInput}
               placeholder="Search country..."
               placeholderTextColor={Colors.secondary}
@@ -466,7 +467,7 @@ const PersonalStep: React.FC<PersonalStepProps> = ({
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>{strings.selectStateTitle}</Text>
-            <TextInput
+            <TranslatedTextInput
               style={styles.searchInput}
               placeholder="Search state..."
               placeholderTextColor={Colors.secondary}

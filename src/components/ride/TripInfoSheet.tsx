@@ -1,5 +1,6 @@
+import Text from '../../i18n/TranslatedText';
 import React from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import CallSvg from '../../assets/svg/Icon.svg';
 import ChatSvgCode from '../../assets/svg/ChatSvgCode';
 import NavigateSvgCode from '../../assets/svg/NavigateSvgCode';

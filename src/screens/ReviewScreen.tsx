@@ -1,12 +1,12 @@
+import Text from '../i18n/TranslatedText';
 import React, { useEffect } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   Image,
   TouchableOpacity,
-  SafeAreaView,
-} from 'react-native';
+  SafeAreaView} from 'react-native';
 import { colors, Colors } from '../constants/Colors';
 import { scale, verticalScale, fontScale } from '../utils/scaling';
 import { FONTS } from '../utils/fonts';

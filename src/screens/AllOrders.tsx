@@ -1,15 +1,16 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import { getOrderType, normalizeTaxiOrder, getTaxiTripStatus } from '../utils/unifiedOrders';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   View,
-  Text,
+
   FlatList,
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
-  TextInput,
-} from 'react-native';
+  TextInput} from 'react-native';
 import { useQuotes } from '../context/QuoteContext';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import type { StackNavigationProp } from '@react-navigation/stack';
@@ -482,7 +483,7 @@ export default function AllOrders() {
       <View style={styles.tabWrapper}>
         <View style={styles.searchRow}>
           <Text style={styles.searchIconEmoji}>🔍</Text>
-          <TextInput
+          <TranslatedTextInput
             style={styles.searchInput}
             placeholder="by Trip ID / customer name / pickup / destination"
             placeholderTextColor={Colors.Textgray}

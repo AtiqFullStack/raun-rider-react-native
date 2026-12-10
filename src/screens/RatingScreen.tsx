@@ -1,8 +1,10 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 // screens/RatingScreen.tsx
 import React, { useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TouchableOpacity,
   TextInput,
@@ -11,8 +13,7 @@ import {
 
   ActivityIndicator,
   KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+  Platform} from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE, Polyline } from 'react-native-maps';
 import { fontScale } from '../utils/scaling';
 import { Colors } from '../constants/Colors';
@@ -303,7 +304,7 @@ console.log(trip, "rating screnn trip")
           <Text style={styles.commentLabel}>Leave a comment (Optional)</Text>
 
           <View style={styles.commentInputCard}>
-            <TextInput
+            <TranslatedTextInput
               style={styles.commentInput}
               placeholder="Any additional comments about the drop-off or the customer?"
               placeholderTextColor="#999"

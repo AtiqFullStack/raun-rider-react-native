@@ -1,15 +1,16 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   Image,
   FlatList,
   TextInput,
   TouchableOpacity,
   Platform,
-  ActivityIndicator,
-} from 'react-native';
+  ActivityIndicator} from 'react-native';
 import { RouteProp, useRoute, useNavigation } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
@@ -397,7 +398,7 @@ const ChatScreen = () => {
 
         {/* ── INPUT BAR ── */}
         <View style={[styles.inputContainer, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-          <TextInput
+          <TranslatedTextInput
             style={styles.input}
             value={input}
             onChangeText={setInput}

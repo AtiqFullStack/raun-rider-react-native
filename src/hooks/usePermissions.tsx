@@ -1,3 +1,4 @@
+import Text from '../i18n/TranslatedText';
 import { useCallback, useState } from 'react';
 import {
   PermissionsAndroid,
@@ -6,10 +7,9 @@ import {
   Linking,
   Modal,
   View,
-  Text,
+
   TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+  StyleSheet} from 'react-native';
 import { Colors } from '../constants/Colors';
 import { requestLocationPermission } from '../utils/requestLocationPermission';
 

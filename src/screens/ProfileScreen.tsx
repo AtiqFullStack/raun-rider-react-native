@@ -1,15 +1,15 @@
+import Text from '../i18n/TranslatedText';
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TouchableOpacity,
   ScrollView,
   Image,
   ActivityIndicator,
   RefreshControl,
-  Linking,
-} from 'react-native';
+  Linking} from 'react-native';
 import ImageCropPicker from 'react-native-image-crop-picker';
 import ImagePickerModal from '../components/ImagePickerModal';
 import FileIcon from '../assets/svg/file.svg';
@@ -37,6 +37,7 @@ import CustomAlert from '../components/CustomAlert';
 import Toast from 'react-native-toast-message';
 import { DOMAIN } from '../var';
 import { getCurrentLocation } from '../services/driverLocationTracker';
+import { useLanguageStore } from '../i18n/languageStore';
 
 const DOCS = [
   { label: 'Driving License' },
@@ -55,6 +56,8 @@ const ProfileScreen = () => {
   const showEditVehicleButton = user?.driverType === 'INDIVIDUAL';
   const [showPickerModal, setShowPickerModal] = useState(false);
   const [profileImage, setProfileImage] = useState<string | null>(null);
+  const language = useLanguageStore(state => state.language);
+  const setLanguage = useLanguageStore(state => state.setLanguage);
 
   const [uploadingDP, setUploadingDP] = useState(false);
 
@@ -527,6 +530,29 @@ const Chip = ({name}:String)=>{
 
         </View>
 
+        <Text style={styles.sectionTitle}>Language</Text>
+        <View style={[styles.card, styles.languageCard]}>
+          <View style={styles.languagePicker}>
+            {(['en', 'ms'] as const).map(option => {
+              const isSelected = language === option;
+              return (
+                <TouchableOpacity
+                  key={option}
+                  style={[styles.languageOption, isSelected && styles.languageOptionSelected]}
+                  activeOpacity={0.8}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: isSelected }}
+                  onPress={() => setLanguage(option)}
+                >
+                  <Text style={[styles.languageOptionText, isSelected && styles.languageOptionTextSelected]}>
+                    {option === 'en' ? 'English' : 'Malay'}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        </View>
+
         {/* ── Card 6: Logout ── */}
         <View style={styles.card}>
           <TouchableOpacity
@@ -640,6 +666,32 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
+  },
+  languageCard: { padding: 6 },
+  languagePicker: {
+    flexDirection: 'row',
+    padding: 3,
+    borderRadius: 11,
+    backgroundColor: Colors.bg,
+  },
+  languageOption: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 36,
+    paddingHorizontal: 10,
+    borderRadius: 9,
+  },
+  languageOptionSelected: {
+    backgroundColor: Colors.primary,
+  },
+  languageOptionText: {
+    color: Colors.Textgray,
+    fontFamily: 'Rubik-Medium',
+    fontSize: fontScale(13),
+  },
+  languageOptionTextSelected: {
+    color: Colors.white,
   },
 
   sectionTitle: {

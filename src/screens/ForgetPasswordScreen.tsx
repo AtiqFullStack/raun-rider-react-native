@@ -1,14 +1,15 @@
+import TranslatedTextInput from '../i18n/TranslatedTextInput';
+import Text from '../i18n/TranslatedText';
 import React, { useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   TextInput,
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Image,
-} from 'react-native';
+  Image} from 'react-native';
 
 import SafeWrapper from '../components/SafeWrapper';
 import CustomButton from '../components/CustomButton';
@@ -151,7 +152,7 @@ const ForgetPasswordScreen: React.FC<ForgetPasswordScreenProps> = ({
 
                 <View style={styles.divider} />
 
-                <TextInput
+                <TranslatedTextInput
                   style={styles.inputWithIcon}
                   placeholder={strings.enterYourEmail}
                   placeholderTextColor={Colors.secondary}

@@ -1,15 +1,15 @@
+import Text from '../i18n/TranslatedText';
 import { getOrderType, normalizeTaxiOrder, getTaxiTripStatus } from '../utils/unifiedOrders';
 import {
   Modal,
   View,
-  Text,
+
   StyleSheet,
   ScrollView,
   TouchableOpacity,
   Image,
   ActivityIndicator,
-  Platform,
-} from 'react-native';
+  Platform} from 'react-native';
 import React, { useEffect, useRef, useState } from 'react';
 import { Colors } from '../constants/Colors';
 import { scale, fontScale, verticalScale } from '../utils/scaling';

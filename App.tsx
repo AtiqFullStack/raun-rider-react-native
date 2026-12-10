@@ -37,6 +37,9 @@ import { StyleSheet } from 'react-native';
 import usePermissions from './src/hooks/usePermissions';
 import PermissionScreen from './src/screens/PermissionScreen';
 import CustomAlert from './src/components/CustomAlert';
+import { hydrateLanguage } from './src/i18n/languageStore';
+
+void hydrateLanguage();
 
 
 const overlayStyle = {

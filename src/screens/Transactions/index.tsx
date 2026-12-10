@@ -1,14 +1,15 @@
+import TranslatedTextInput from '../../i18n/TranslatedTextInput';
+import Text from '../../i18n/TranslatedText';
 import {
   RefreshControl,
   ScrollView,
   StyleSheet,
-  Text,
+
   View,
   TouchableOpacity,
   Modal,
   FlatList,
-  TextInput,
-} from 'react-native';
+  TextInput} from 'react-native';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import SafeWrapper from '../../components/SafeWrapper';
 import Header from '../../components/common/Header';
@@ -509,7 +510,7 @@ export default function Transactions() {
             <View style={styles.searchContainer}>
               <View style={styles.searchBar}>
                 <Text style={styles.searchIcon}>🔍</Text>
-                <TextInput
+                <TranslatedTextInput
                   style={styles.searchInput}
                   placeholder="Search transaction or trip ID"
                   placeholderTextColor={Colors.Textgray}

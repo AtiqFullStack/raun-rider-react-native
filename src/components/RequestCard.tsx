@@ -1,4 +1,5 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View, Alert } from 'react-native';
+import Text from '../i18n/TranslatedText';
+import { Image, StyleSheet, TouchableOpacity, View, Alert } from 'react-native';
 import React from 'react';
 import { imgaeUrlConverter } from '../utils/converter';
 import { fontScale, scale, verticalScale } from '../utils/scaling';

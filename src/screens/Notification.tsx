@@ -1,14 +1,14 @@
+import Text from '../i18n/TranslatedText';
 import React, { useEffect, useState } from 'react';
 import {
   View,
-  Text,
+
   StyleSheet,
   FlatList,
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
-  BackHandler,
-} from 'react-native';
+  BackHandler} from 'react-native';
 import CommonHeader from '../components/common/Header';
 import { Colors } from '../constants/Colors';
 import AsyncStorage from '@react-native-async-storage/async-storage';
