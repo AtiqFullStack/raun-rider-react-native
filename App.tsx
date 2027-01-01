@@ -146,15 +146,8 @@ function AppComp() {
 
       AppEvents.emit(EVENTS.REFRESH_ORDERS);
 
-      if (remoteMessage?.data?.type === 'ORDER_CANCELLED') {
-        const nav = navigationRef.current;
-        if (nav) {
-          nav.reset({
-            index: 0,
-            routes: [{ name: 'Tabs', params: { screen: 'Home' } }],
-          });
-        }
-      }
+      // The trip screen leaves by itself when its own order is cancelled. Another order being
+      // cancelled must not throw the driver out of the trip they are on.
       if (remoteMessage?.data?.type === 'TAXI_RIDE_NEW') AppEvents.emit(EVENTS.NEW_TAXI_RIDE);
       if (remoteMessage?.data?.type == "LOAD_REQUEST_NEW" || remoteMessage?.data?.type == "TAXI_RIDE_NEW") {
         const nav = navigationRef.current;

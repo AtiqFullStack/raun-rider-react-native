@@ -47,7 +47,9 @@ const TRIP_STATUS_FLOW: Record<string, string> = {
   DELIVERY_STARTED: 'delivered',
 };
 
-const CANCELLABLE_STATUSES = ['CREATED', 'START_RIDE', 'ARRIVED_AT_PICKUP'];
+const CANCELLABLE_STATUSES = ['CREATED', 'START_RIDE', 'ARRIVED_AT_PICKUP', 'assigned', 'arrived'];
+/** A parcel that was picked up has to be delivered, also when this screen is opened again later. */
+const PARCEL_PICKED_UP = ['picked_up', 'in_transit', 'delivered'];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -299,11 +301,17 @@ console.log(currentOrder)
     if (!socket || !activeTripId) return;
     socket.emit('JOIN_TRIP', isTaxiRide ? { orderId: activeOrderId } : { tripId: activeTripId, userId: user?._id });
     const onConnect = () => socket.emit('JOIN_TRIP', isTaxiRide ? { orderId: activeOrderId } : { tripId: activeTripId, userId: user?._id });
-    const onCancelled = (data: any) => handleOrderCancelled(data);
     socket.on('connect', onConnect);
+    return () => { socket.off('connect', onConnect); };
+  }, [activeTripId, socket, user?._id, isTaxiRide, activeOrderId]);
+
+  // Sent to the driver directly, so it also arrives for parcels, which have no trip id.
+  useEffect(() => {
+    if (!socket) return;
+    const onCancelled = (data: any) => handleOrderCancelled(data);
     socket.on('ORDER_CANCELLED', onCancelled);
-    return () => { socket.off('connect', onConnect); socket.off('ORDER_CANCELLED', onCancelled); };
-  }, [activeTripId, socket, user?._id, handleOrderCancelled, isTaxiRide, activeOrderId]);
+    return () => { socket.off('ORDER_CANCELLED', onCancelled); };
+  }, [socket, handleOrderCancelled]);
 
   // ── FCM ────────────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -582,20 +590,14 @@ console.log(nextStatus)
         navigation.reset({ index: 0, routes: [{ name: 'Tabs', params: { screen: 'Home' } }] });
         return;
       }
-      const res = await fetch(`${BASE_URL}/user/order/order-cancel`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await AsyncStorage.getItem('token')}` },
-        body: JSON.stringify({ orderId: activeOrderId, reason: pendingCancelReason }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        Toast.show({ type: 'success', text1: 'Order cancelled' });
-        navigation.goBack();
-      } else {
-        Toast.show({ type: 'error', text1: data.message || 'Failed to cancel' });
-      }
-    } catch {
-      Toast.show({ type: 'error', text1: 'Failed to cancel order' });
+      await api.post(`/unifiedorder/${activeOrderId}/cancel`, { cancellationReason: pendingCancelReason });
+      stopDriverLocationTracking();
+      await Storage.removeItem('tripId');
+      AppEvents.emit(EVENTS.REFRESH_ORDERS);
+      Toast.show({ type: 'success', text1: 'Order cancelled' });
+      navigation.reset({ index: 0, routes: [{ name: 'Tabs', params: { screen: 'Trips' } }] });
+    } catch (e: any) {
+      Toast.show({ type: 'error', text1: e?.response?.data?.message || 'Failed to cancel order' });
     }
   };
 
@@ -684,7 +686,7 @@ console.log(nextStatus)
             foodOrderStatus={foodOrderStatus}
             statusDisabled={statusLoading || (isTaxiRide && !TAXI_STATUS_ACTIONS[tripStatus])}
             buttonText={statusLoading ? 'Updating…' : getButtonText()}
-            isCancellable={isTaxiRide ? ['assigned', 'arrived'].includes(tripStatus) : isFoodOrder ? foodOrderStatus === 'ready' : CANCELLABLE_STATUSES.includes(tripStatus)}
+            isCancellable={isTaxiRide ? ['assigned', 'arrived'].includes(tripStatus) : isFoodOrder ? foodOrderStatus === 'ready' : CANCELLABLE_STATUSES.includes(tripStatus) && !PARCEL_PICKED_UP.includes(String(currentOrder?.status))}
             onStatusPress={handleStatusPress}
             onCancel={() => setCancelModalVisible(true)}
             onChat={openChat}
